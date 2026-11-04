@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import PageBanner from "@/components/common/PageBanner";
 import TeamDetail from "@/components/team/TeamDetail";
-import { getMember, teamContent, type TeamMember } from "@/lib/content";
+import { getMember, teamContent, type TeamMember } from "@/data/data";
 
 export const instant = false;
 

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SectionTitle from "@/components/common/SectionTitle";
 import { Icon } from "@/components/common/icons";
-import { productsContent, products, productHref } from "@/lib/content";
+import { productsContent, products, productHref } from "@/data/data";
 import { Button, Card } from "@/components/ui";
 
 const data = productsContent;
@@ -11,7 +11,7 @@ export default function ProductGrid() {
   const { intro, buttonLabel } = data;
   return (
     <section className="pt-10 pb-6 sm:pt-12 sm:pb-8 lg:pt-[60px] lg:pb-10">
-      <div className="container-x">
+      <div className="w-full max-w-[1300px] mx-auto px-5">
         <SectionTitle pill eyebrow={intro.eyebrow} title={intro.title} accent={intro.accent} text={intro.text} />
         <div className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((item) => {
@@ -22,14 +22,14 @@ export default function ProductGrid() {
                   <Image src={item.image} alt={item.title} fill quality={90} sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 </Link>
                 <div className="relative flex flex-1 flex-col px-6 pb-4 pt-10 text-center">
-                  <Link href={href} className="absolute -top-8 left-1/2 flex h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full border-[3px] border-gold bg-forest text-white transition-all duration-300 group-hover:bg-gold group-hover:text-forest group-hover:scale-105 shadow-md" aria-label={item.title}>
+                  <Link href={href} className="absolute -top-8 left-1/2 flex h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full border-[3px] border-[#c08a2e] bg-[#0b3b1f] text-white transition-all duration-300 group-hover:bg-[#c08a2e] group-hover:text-[#0b3b1f] group-hover:scale-105 shadow-md" aria-label={item.title}>
                     <Icon name={item.icon} className="h-7 w-7" />
                   </Link>
                   <Link href={href}>
-                    <h3 className="text-2xl transition-colors duration-200 group-hover:text-forest">{item.title}</h3>
+                    <h3 className="text-2xl transition-colors duration-200 group-hover:text-[#0b3b1f]">{item.title}</h3>
                   </Link>
                   <p className="mt-3 flex-1 text-[15px] leading-6 text-slate-600">{item.text}</p>
-                  <Button href={href} size="md" fullWidth className="mt-4">
+                  <Button href={href} size="md" className="mt-4 mx-auto">
                     {buttonLabel}
                   </Button>
                 </div>

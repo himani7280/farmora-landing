@@ -33,16 +33,16 @@ const sizeClasses = {
 
 const variantClasses = {
   primary: {
-    btn: "bg-forest text-white hover:bg-forest-deep shadow-md hover:shadow-lg",
-    badge: "bg-gold text-forest group-hover:bg-gold-light group-hover:scale-105",
+    btn: "bg-[#0b3b1f] text-white hover:bg-[#07301a] shadow-md hover:shadow-lg",
+    badge: "bg-[#c08a2e] text-[#0b3b1f] group-hover:bg-[#e8b95a] group-hover:scale-105",
   },
   secondary: {
-    btn: "bg-gold text-forest hover:bg-gold-light shadow-md hover:shadow-lg",
-    badge: "bg-forest text-white group-hover:bg-forest-deep group-hover:scale-105",
+    btn: "bg-[#c08a2e] text-[#0b3b1f] hover:bg-[#e8b95a] shadow-md hover:shadow-lg",
+    badge: "bg-[#0b3b1f] text-white group-hover:bg-[#07301a] group-hover:scale-105",
   },
   outline: {
-    btn: "border-2 border-forest text-forest hover:bg-forest hover:text-white shadow-xs hover:shadow-md",
-    badge: "bg-gold text-forest group-hover:bg-gold-light group-hover:scale-105",
+    btn: "border-2 border-[#0b3b1f] text-[#0b3b1f] hover:bg-[#0b3b1f] hover:text-white shadow-xs hover:shadow-md",
+    badge: "bg-[#c08a2e] text-[#0b3b1f] group-hover:bg-[#e8b95a] group-hover:scale-105",
   },
 };
 
@@ -66,8 +66,8 @@ export default function Button({
   const hasDisplayOverride = /(^|\s)(hidden|inline-block|block|flex|inline-flex)(\s|$)/.test(className);
   const displayClass = hasDisplayOverride ? "" : "inline-flex";
 
-  const combinedClass = `group ${displayClass} items-center justify-between rounded-full font-ui font-semibold transition-all duration-300 cursor-pointer hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed ${
-    fullWidth ? "w-full" : ""
+  const combinedClass = `group ${displayClass} items-center justify-between rounded-full font-(family-name:--font-body) font-semibold transition-all duration-300 cursor-pointer hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed ${
+    fullWidth ? "w-full" : "w-fit"
   } ${currentSize.btn} ${currentVariant.btn} ${className}`.trim().replace(/\s+/g, " ");
 
   const innerContent = (

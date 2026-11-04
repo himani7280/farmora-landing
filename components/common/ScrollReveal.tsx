@@ -2,15 +2,18 @@
 
 import { useEffect } from "react";
 
+// Scroll reveal selector
+const REVEAL_SELECTOR = '[class*="is-revealed]:"]:not(.is-revealed)';
+
 export default function ScrollReveal() {
   useEffect(() => {
-    // Enable instant CSS :active state on touch devices (iOS Safari & Android)
+    // Touch active state support
     const enableTouchActive = () => {};
     document.addEventListener("touchstart", enableTouchActive, { passive: true });
 
-    // Graceful fallback for environments without IntersectionObserver
+    // Fallback without IntersectionObserver
     if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      document.querySelectorAll(".reveal-on-scroll, .reveal-left, .reveal-right, .reveal-scale").forEach((el) => {
+      document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => {
         el.classList.add("is-revealed");
       });
       return () => {
@@ -35,9 +38,7 @@ export default function ScrollReveal() {
     );
 
     const observeElements = () => {
-      const elements = document.querySelectorAll(
-        ".reveal-on-scroll:not(.is-revealed), .reveal-left:not(.is-revealed), .reveal-right:not(.is-revealed), .reveal-scale:not(.is-revealed)"
-      );
+      const elements = document.querySelectorAll(REVEAL_SELECTOR);
       elements.forEach((el) => observer.observe(el));
     };
 

@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FaQuoteRight, FaStar } from "react-icons/fa6";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import SectionTitle from "@/components/common/SectionTitle";
-import { homeContent } from "@/lib/content";
+import { homeContent } from "@/data/data";
 
 const positions = [
   "left-[4%] top-[8%] w-[36%]",
@@ -18,6 +18,14 @@ const positions = [
 export default function Testimonials() {
   const t = homeContent.testimonials;
   const [index, setIndex] = useState(0);
+
+  // Slide-in each time a new review card mounts (the card is keyed by index).
+  const slideIn = useCallback((el: HTMLDivElement | null) => {
+    el?.animate(
+      [{ opacity: 0, transform: "translateX(40px)" }, { opacity: 1, transform: "translateX(0)" }],
+      { duration: 600, easing: "ease" },
+    );
+  }, []);
   const total = t.reviews.length;
   const review = t.reviews[index];
   const go = (dir: number) => setIndex((i) => (i + dir + total) % total);
@@ -33,9 +41,9 @@ export default function Testimonials() {
 
   return (
     <section className="relative overflow-hidden pt-6 pb-2 sm:pt-8 sm:pb-3 lg:pt-10 lg:pb-4">
-      <div className="container-x grid items-stretch gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-10 xl:gap-14">
+      <div className="w-full max-w-[1300px] mx-auto px-5 grid items-stretch gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-10 xl:gap-14">
         {/* Left Column: Heading + Avatar Cluster */}
-        <div className="reveal-left flex flex-col justify-center">
+        <div className="-translate-x-[26px] opacity-0 transition-[opacity,translate,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:translate-x-0 flex flex-col justify-center">
           <div>
             <SectionTitle
               align="left"
@@ -54,7 +62,7 @@ export default function Testimonials() {
           >
             {/* Decorative background accent dots matching design */}
             <span className="pointer-events-none absolute -left-2 top-6 h-8 w-8 rounded-full bg-[#dbe6b8]/50 blur-[0.5px]" aria-hidden="true" />
-            <span className="pointer-events-none absolute left-6 -bottom-1 h-3.5 w-3.5 rounded-full bg-gold/80" aria-hidden="true" />
+            <span className="pointer-events-none absolute left-6 -bottom-1 h-3.5 w-3.5 rounded-full bg-[#c08a2e]/80" aria-hidden="true" />
             <span className="pointer-events-none absolute left-[44%] bottom-4 h-4 w-4 rounded-full bg-[#e3eed0]/90" aria-hidden="true" />
             <span className="pointer-events-none absolute right-10 top-3 h-3.5 w-3.5 rounded-full bg-[#dbe6b8]/70" aria-hidden="true" />
 
@@ -71,7 +79,7 @@ export default function Testimonials() {
                     positions[slotIndex]
                   } ${
                     isHero
-                      ? "z-20 border-[5px] border-white ring-4 ring-leaf/40 shadow-2xl scale-100 cursor-default"
+                      ? "z-20 border-[5px] border-white ring-4 ring-[#2f7a2b]/40 shadow-2xl scale-100 cursor-default"
                       : "z-10 border-4 border-white shadow-lg opacity-75 hover:opacity-100 hover:scale-105 cursor-pointer"
                   }`}
                 >
@@ -90,7 +98,7 @@ export default function Testimonials() {
         </div>
 
 
-        <div className="reveal-right relative flex flex-col justify-center h-full">
+        <div className="translate-x-[26px] opacity-0 transition-[opacity,translate,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:translate-x-0 relative flex flex-col justify-center h-full">
           {/* Card & Background Image wrapper that matches left content height */}
           <div className="relative h-full flex flex-col justify-center w-full max-w-[480px] sm:max-w-[500px] lg:max-w-[520px] mx-auto lg:mx-0">
 
@@ -111,15 +119,16 @@ export default function Testimonials() {
                 />
               </div>
               {/* Gold accent corner block directly underneath */}
-              <div className="h-12 sm:h-14 lg:h-16 w-full rounded-bl-[28px] sm:rounded-bl-[36px] lg:rounded-bl-[40px] bg-gold" />
+              <div className="h-12 sm:h-14 lg:h-16 w-full rounded-bl-[28px] sm:rounded-bl-[36px] lg:rounded-bl-[40px] bg-[#c08a2e]" />
             </div>
 
             {/* Testimonial Card - vertically centered, layered cleanly above the image */}
             <div
               key={index}
-              className="relative z-10 animate-[testi-in_0.6s_ease] rounded-3xl border border-slate-100 p-6 sm:p-7 lg:p-8 shadow-xl bg-white w-full"
+              ref={slideIn}
+              className="relative z-10 rounded-3xl border border-slate-100 p-6 sm:p-7 lg:p-8 shadow-xl bg-white w-full"
             >
-              <div className="flex gap-1 text-gold">
+              <div className="flex gap-1 text-[#c08a2e]">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <FaStar key={i} />
                 ))}
@@ -135,15 +144,15 @@ export default function Testimonials() {
                     width={128}
                     height={128}
                     quality={95}
-                    className="h-14 w-14 rounded-full object-cover shadow-sm ring-2 ring-leaf/20"
+                    className="h-14 w-14 rounded-full object-cover shadow-sm ring-2 ring-[#2f7a2b]/20"
                   />
-                  <span className="h-10 w-px bg-gold" />
+                  <span className="h-10 w-px bg-[#c08a2e]" />
                   <div>
-                    <h4 className="text-lg font-bold text-forest">{review.name}</h4>
+                    <h4 className="text-lg font-bold text-[#0b3b1f]">{review.name}</h4>
                     <p className="text-xs sm:text-sm text-slate-500">{review.role}</p>
                   </div>
                 </div>
-                <FaQuoteRight className="hidden h-11 w-11 text-mint sm:block" />
+                <FaQuoteRight className="hidden h-11 w-11 text-[#e6efd5] sm:block" />
               </div>
             </div>
 
@@ -153,7 +162,7 @@ export default function Testimonials() {
                 type="button"
                 aria-label="Previous review"
                 onClick={() => go(-1)}
-                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-mint bg-white text-forest shadow-xs transition-all duration-300 hover:bg-forest hover:text-white hover:scale-105 cursor-pointer"
+                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#e6efd5] bg-white text-[#0b3b1f] shadow-xs transition-all duration-300 hover:bg-[#0b3b1f] hover:text-white hover:scale-105 cursor-pointer"
               >
                 <FiArrowLeft />
               </button>
@@ -165,7 +174,7 @@ export default function Testimonials() {
                     aria-label={`Show review ${i + 1}`}
                     onClick={() => setIndex(i)}
                     className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      i === index ? "w-6 bg-forest" : "w-2.5 bg-[#c9d8a8] hover:bg-forest/50"
+                      i === index ? "w-6 bg-[#0b3b1f]" : "w-2.5 bg-[#c9d8a8] hover:bg-[#0b3b1f]/50"
                     }`}
                   />
                 ))}
@@ -174,7 +183,7 @@ export default function Testimonials() {
                 type="button"
                 aria-label="Next review"
                 onClick={() => go(1)}
-                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-mint bg-white text-forest shadow-xs transition-all duration-300 hover:bg-forest hover:text-white hover:scale-105 cursor-pointer"
+                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#e6efd5] bg-white text-[#0b3b1f] shadow-xs transition-all duration-300 hover:bg-[#0b3b1f] hover:text-white hover:scale-105 cursor-pointer"
               >
                 <FiArrowRight />
               </button>

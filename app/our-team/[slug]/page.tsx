@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageBanner from "@/components/common/PageBanner";
 import TeamMemberDetail from "@/components/team/TeamMemberDetail";
-import { bannerContent, teamMembers } from "@/lib/content";
+import { bannerContent, teamMembers } from "@/data/data";
 
 export const instant = false;
 

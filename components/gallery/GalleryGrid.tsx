@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { FiChevronDown, FiChevronLeft, FiChevronRight, FiChevronUp, FiX } from "react-icons/fi";
-import { galleryContent } from "@/lib/content";
+import { galleryContent } from "@/data/data";
 import { Button } from "@/components/ui";
 
 const data = galleryContent;
@@ -13,7 +13,7 @@ export default function GalleryGrid() {
   const [open, setOpen] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
 
-  // Show only 6 images by default,
+  // Initial image limit
   const visibleImages = showAll ? images : images.slice(0, 6);
 
   const step = useCallback(
@@ -34,11 +34,11 @@ export default function GalleryGrid() {
 
   return (
     <section className="pt-8 pb-4 sm:pt-10 sm:pb-6 lg:pt-12 lg:pb-8">
-      <div className="container-x">
+      <div className="w-full max-w-[1300px] mx-auto px-5">
         <h2 className="text-4xl sm:text-5xl lg:text-[54px]">
-          {intro.title} <span className="text-gold">{intro.accent}</span>
+          {intro.title} <span className="text-[#c08a2e]">{intro.accent}</span>
         </h2>
-        <span className="mt-3 block h-[3px] w-14 rounded bg-gold" />
+        <span className="mt-3 block h-[3px] w-14 rounded bg-[#c08a2e]" />
         <p className="mt-5 max-w-4xl text-base leading-7 text-slate-600 sm:text-lg">{intro.text}</p>
 
         {/* Gallery Image Grid */}
@@ -49,7 +49,7 @@ export default function GalleryGrid() {
               type="button"
               onClick={() => setOpen(i)}
               aria-label={`Open ${img.alt}`}
-              className="reveal-scale card-shadow group relative block aspect-[3/2] overflow-hidden rounded-xl focus:outline-none focus:ring-2 focus:ring-leaf transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+              className="scale-[0.96] translate-y-[14px] opacity-0 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:scale-100 [&.is-revealed]:translate-y-0 shadow-[0_6px_24px_rgba(11,59,31,0.08)] group relative block aspect-[3/2] overflow-hidden rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2f7a2b] transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
             >
               <Image
                 src={img.src}
@@ -96,7 +96,7 @@ export default function GalleryGrid() {
             type="button"
             aria-label="Close"
             onClick={() => setOpen(null)}
-            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-2xl text-white backdrop-blur-xs transition-all duration-200 hover:bg-forest hover:scale-110 shadow-lg"
+            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-2xl text-white backdrop-blur-xs transition-all duration-200 hover:bg-[#0b3b1f] hover:scale-110 shadow-lg"
           >
             <FiX />
           </button>
@@ -107,7 +107,7 @@ export default function GalleryGrid() {
               e.stopPropagation();
               step(-1);
             }}
-            className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-2xl text-white backdrop-blur-xs transition-all duration-200 hover:bg-forest hover:scale-110 shadow-lg"
+            className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-2xl text-white backdrop-blur-xs transition-all duration-200 hover:bg-[#0b3b1f] hover:scale-110 shadow-lg"
           >
             <FiChevronLeft />
           </button>
@@ -118,7 +118,7 @@ export default function GalleryGrid() {
               e.stopPropagation();
               step(1);
             }}
-            className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-2xl text-white backdrop-blur-xs transition-all duration-200 hover:bg-forest hover:scale-110 shadow-lg"
+            className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-2xl text-white backdrop-blur-xs transition-all duration-200 hover:bg-[#0b3b1f] hover:scale-110 shadow-lg"
           >
             <FiChevronRight />
           </button>

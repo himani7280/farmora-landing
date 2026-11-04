@@ -1,5 +1,31 @@
-const content = {
+{
   "Farmora": {
+    "fonts": {
+      "googleFontsHref": "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap",
+      "heading": {
+        "family": "Playfair Display",
+        "fontFamily": "\"Playfair Display\", Georgia, serif",
+        "weights": [
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ]
+      },
+      "body": {
+        "family": "Poppins",
+        "fontFamily": "\"Poppins\", sans-serif",
+        "weights": [
+          "300",
+          "400",
+          "500",
+          "600",
+          "700"
+        ]
+      }
+    },
     "templateComponents": {
       "template-1": {
         "shared": {
@@ -386,11 +412,11 @@ const content = {
               "label": "Our Services",
               "href": "/services"
             },
-            "image": "/images/home/hero-farmer.webp",
+            "image": "/images/home/hero-farmer-hd.webp",
             "slides": [
               {
                 "id": 1,
-                "image": "/images/home/hero-farmer.webp",
+                "image": "/images/home/hero-farmer-hd.webp",
                 "alt": "Farmer holding a crate of fresh vegetables",
                 "eyebrow": "Natural Farming",
                 "titleLines": [
@@ -401,25 +427,14 @@ const content = {
               },
               {
                 "id": 2,
-                "image": "/images/home/hero-farmer-2.webp",
-                "alt": "Organic farmer standing in fertile green field",
+                "image": "/images/home/hero-farmer-field.webp",
+                "alt": "Farmer tending to organic crops in sunny green field",
                 "eyebrow": "Sustainable Agriculture",
                 "titleLines": [
                   "Naturally Grown",
                   "Fresh From Our"
                 ],
                 "titleAccent": "Organic Farms"
-              },
-              {
-                "id": 3,
-                "image": "/images/home/hero-farmer-3.webp",
-                "alt": "Farmer holding wooden crate of freshly harvested organic produce",
-                "eyebrow": "Farm Fresh Harvest",
-                "titleLines": [
-                  "Pure Goodness",
-                  "Harvested For Your"
-                ],
-                "titleAccent": "Health & Family"
               }
             ]
           }
@@ -2125,7 +2140,4 @@ const content = {
       }
     }
   }
-};
-
-export { content };
-export default content;
+}

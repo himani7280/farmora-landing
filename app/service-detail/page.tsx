@@ -1,6 +1,6 @@
 import PageBanner from "@/components/common/PageBanner";
 import ServiceDetail from "@/components/service-detail/ServiceDetail";
-import { serviceDetailPageData } from "@/lib/content";
+import { serviceDetailPageData } from "@/data/data";
 
 export default function ServiceDetailPage() {
   return (

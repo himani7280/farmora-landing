@@ -1,6 +1,6 @@
 import PageBanner from "@/components/common/PageBanner";
 import ProductDetailView from "@/components/product-detail/ProductDetailView";
-import { productDetailPageData } from "@/lib/content";
+import { productDetailPageData } from "@/data/data";
 
 export default function ProductDetailPage() {
   return (

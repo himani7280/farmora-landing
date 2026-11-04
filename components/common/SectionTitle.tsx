@@ -1,4 +1,5 @@
 import { FaLeaf } from "react-icons/fa6";
+import Float from "@/components/common/Float";
 
 type Props = {
   eyebrow: string;
@@ -11,24 +12,26 @@ type Props = {
   size?: "lg" | "md";
 };
 
-export default function SectionTitle({ eyebrow, title, accent, text, align = "center", pill = false, stacked = false, size = "lg" }: Props) {
+export default function SectionTitle({ eyebrow, title, accent, text, align = "center", pill = false, stacked = false }: Props) {
   const center = align === "center";
   return (
-    <div className={`reveal-on-scroll ${center ? "mx-auto max-w-[1000px] text-center" : "mx-auto max-w-[640px] text-center lg:mx-0 lg:text-left"}`}>
+    <div className={`translate-y-[22px] opacity-0 transition-[opacity,translate,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:translate-y-0 ${center ? "mx-auto max-w-[1000px] text-center" : "mx-auto max-w-[640px] text-center lg:mx-0 lg:text-left"}`}>
       <div className={`flex items-center gap-2 sm:gap-3 ${center ? "justify-center" : "justify-center lg:justify-start"}`}>
-        {center && <span className="h-[1px] w-6 shrink-0 bg-gold sm:w-11" />}
-        <span className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap transition-transform duration-300 hover:scale-105 ${pill ? "rounded-full border border-forest/20 px-4 py-1.5 sm:px-5 sm:py-2 bg-white/60 shadow-xs" : ""}`}>
-          <FaLeaf className="shrink-0 text-forest text-sm animate-float-slow" />
-          <span className="eyebrow whitespace-nowrap">{eyebrow}</span>
+        {center && <span className="h-[1px] w-6 shrink-0 bg-[#c08a2e] sm:w-11" />}
+        <span className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap transition-transform duration-300 hover:scale-105 ${pill ? "rounded-full border border-[#0b3b1f]/20 px-4 py-1.5 sm:px-5 sm:py-2 bg-white/60 shadow-xs" : ""}`}>
+          <Float>
+            <FaLeaf className="text-[#0b3b1f] text-sm" />
+          </Float>
+          <span className="font-(family-name:--font-body) text-[0.8rem] font-medium tracking-[0.16em] uppercase text-[#0b3b1f] whitespace-nowrap">{eyebrow}</span>
         </span>
-        <span className="h-[1px] w-6 shrink-0 bg-gold sm:w-11" />
+        <span className="h-[1px] w-6 shrink-0 bg-[#c08a2e] sm:w-11" />
       </div>
-      <h2 className="mt-5 font-serif text-3xl leading-[1.08] sm:text-4xl lg:text-[54px]">
+      <h2 className="mt-5 font-(family-name:--font-heading) text-3xl leading-[1.08] sm:text-4xl lg:text-[54px]">
         {title}
         {accent && (
           <>
             {" "}
-            <span className={`text-gold font-serif ${stacked ? "block" : ""}`}>{accent}</span>
+            <span className={`text-[#c08a2e] font-(family-name:--font-heading) ${stacked ? "block" : ""}`}>{accent}</span>
           </>
         )}
       </h2>

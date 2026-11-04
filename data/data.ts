@@ -1,16 +1,18 @@
 
 
-import raw from "@/data/content.json";
+import raw from "./data.json";
 
-// Shorthand for the variant-level objects
+// Content loaders from data.json
 const s = raw.Farmora.sections;
+export const fonts = raw.Farmora.fonts;
+export const templateComponents = raw.Farmora.templateComponents;
+export const sections = s;
+
+// Helper to get first variant of a section
 type FirstVariant<S extends keyof typeof s> = (typeof s)[S]["variants"][keyof (typeof s)[S]["variants"]];
 const v = <S extends keyof typeof s>(section: S) => Object.values(s[section].variants)[0] as FirstVariant<S>;
 
-/* ------------------------------------------------------------------ */
-/*  HOME PAGE                                                         */
-/* ------------------------------------------------------------------ */
-
+// Home page
 export const homeContent = {
   hero: v("Hero"),
   about: v("About"),
@@ -21,24 +23,16 @@ export const homeContent = {
   blogs: v("Blogs"),
 };
 
-/* ------------------------------------------------------------------ */
-/*  SITE-WIDE (header/footer data used by some components)            */
-/* ------------------------------------------------------------------ */
-
+// Site header and footer
 export const siteContent = s.SiteChrome.variants.FarmoraHeader1;
+export const footerContent = s.SiteChrome.variants.FarmoraFooter1;
 
-/* ------------------------------------------------------------------ */
-/*  ABOUT PAGE                                                        */
-/* ------------------------------------------------------------------ */
-
+// About page
 export const aboutContent = {
   about: v("AboutPage"),
 };
 
-/* ------------------------------------------------------------------ */
-/*  SERVICES PAGE                                                     */
-/* ------------------------------------------------------------------ */
-
+// Services page
 const servicesPageRaw = v("ServicesPage") as typeof s.ServicesPage.variants.FarmoraServicesPage1;
 export const servicesContent = {
   heading: {
@@ -51,10 +45,7 @@ export const servicesContent = {
   learnMoreLabel: servicesPageRaw.learnMoreLabel,
 };
 
-/* ------------------------------------------------------------------ */
-/*  SERVICE DETAIL PAGE                                               */
-/* ------------------------------------------------------------------ */
-
+// Service detail page
 const serviceIntroRaw = v("ServiceDetailIntro") as typeof s.ServiceDetailIntro.variants.FarmoraServiceDetailIntro1;
 export const serviceDetailContent = {
   intro: {
@@ -71,10 +62,7 @@ export const serviceDetailContent = {
   why: v("ServiceWhy"),
 };
 
-/* ------------------------------------------------------------------ */
-/*  PRODUCTS PAGE                                                     */
-/* ------------------------------------------------------------------ */
-
+// Products page
 const productsPageRaw = v("ProductsPage") as typeof s.ProductsPage.variants.FarmoraProductsPage1;
 export const productsContent = {
   intro: {
@@ -87,10 +75,7 @@ export const productsContent = {
   buttonLabel: productsPageRaw.buttonLabel,
 };
 
-/* ------------------------------------------------------------------ */
-/*  PRODUCT DETAIL PAGE                                               */
-/* ------------------------------------------------------------------ */
-
+// Product detail page
 export const productDetailContent = {
   hero: v("ProductDetailHero"),
   overview: v("ProductOverview"),
@@ -100,10 +85,7 @@ export const productDetailContent = {
   availability: v("ProductAvailability"),
 };
 
-/* ------------------------------------------------------------------ */
-/*  GALLERY PAGE                                                      */
-/* ------------------------------------------------------------------ */
-
+// Gallery page
 const galleryRaw = v("GalleryPage") as typeof s.GalleryPage.variants.FarmoraGalleryPage1;
 export const galleryContent = {
   intro: {
@@ -114,16 +96,10 @@ export const galleryContent = {
   images: galleryRaw.images,
 };
 
-/* ------------------------------------------------------------------ */
-/*  TESTIMONIALS PAGE                                                 */
-/* ------------------------------------------------------------------ */
-
+// Testimonials page
 export const testimonialsContent = v("TestimonialsPage");
 
-/* ------------------------------------------------------------------ */
-/*  BLOG PAGE                                                         */
-/* ------------------------------------------------------------------ */
-
+// Blog page
 const blogPageRaw = v("BlogPage") as typeof s.BlogPage.variants.FarmoraBlogPage1;
 export const blogContent = {
   intro: {
@@ -136,19 +112,13 @@ export const blogContent = {
   readMoreLabel: blogPageRaw.readMoreLabel,
 };
 
-/* ------------------------------------------------------------------ */
-/*  BLOG DETAILS PAGE                                                 */
-/* ------------------------------------------------------------------ */
-
+// Blog details page
 export const blogDetailsContent = {
   article: v("BlogArticle"),
   sidebar: v("BlogSidebar"),
 };
 
-/* ------------------------------------------------------------------ */
-/*  CONTACT PAGE                                                      */
-/* ------------------------------------------------------------------ */
-
+// Contact page
 const contactFormRaw = v("ContactForm") as typeof s.ContactForm.variants.FarmoraContactForm1;
 const contactInfoRaw = v("ContactInfo") as typeof s.ContactInfo.variants.FarmoraContactInfo1;
 export const contactContent = {
@@ -165,23 +135,16 @@ export const contactContent = {
   location: v("ContactLocation"),
 };
 
-/* ------------------------------------------------------------------ */
-/*  ENQUIRY PAGE                                                      */
-/* ------------------------------------------------------------------ */
-
+// Enquiry page
 export const enquiryContent = {
   intro: v("EnquiryIntro"),
   form: v("EnquiryForm"),
 };
 
-/* ------------------------------------------------------------------ */
-/*  PAGE BANNERS – used by app/ page files                            */
-/* ------------------------------------------------------------------ */
-
+// Page banners
 const banners = s.PageBanner.variants;
 export const bannerContent = banners;
 
-/** Convenience: page-level data objects that include banner titles */
 export const aboutPageData = { pageTitle: banners.FarmoraAboutBanner1.title };
 export const servicesPageData = { pageTitle: banners.FarmoraServicesBanner1.title };
 export const serviceDetailPageData = { banner: { title: banners.FarmoraServiceDetailBanner1.title } };
@@ -197,14 +160,10 @@ export const ourTeamPageData = { banner: { title: (banners as any).FarmoraOurTea
 export const teamPageData = { banner: { title: (banners as any).FarmoraTeamBanner1?.title ?? "Our Team" } };
 export const thankYouPageData = { banner: { title: (banners as any).FarmoraThankYouBanner1?.title ?? "Thank You" } };
 
-/* ------------------------------------------------------------------ */
-/*  CATALOG & NAVIGATION HELPERS                                      */
-/* ------------------------------------------------------------------ */
-
+// Helpers
 const slugify = (str: string) =>
   str.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-/** Give every item a unique slug (repeated titles get -2, -3 ...). */
 function withSlugs<T extends { title: string }>(items: T[]) {
   const seen: Record<string, number> = {};
   return items.map((item) => {
@@ -226,7 +185,6 @@ export const serviceHref = (slug: string) => `/service-detail/${slug}`;
 export const productHref = (slug: string) => `/product-detail/${slug}`;
 export const blogHref = (slug: string) => `/blog-details/${slug}`;
 
-/** Resolve a card by title (home page cards) to its detail page. */
 export const serviceHrefByTitle = (title: string) =>
   serviceHref((services.find((s) => s.title === title) ?? services[0]).slug);
 export const productHrefByTitle = (title: string) =>
@@ -280,10 +238,7 @@ export function getBlogArticle(slug?: string): BlogArticle {
   };
 }
 
-/* ------------------------------------------------------------------ */
-/*  TEAM CONTENT & MEMBERS                                            */
-/* ------------------------------------------------------------------ */
-
+// Team content
 export type TeamMember = {
   slug: string;
   name: string;
@@ -345,10 +300,7 @@ export const teamMembers = ((ourTeamContent.members && ourTeamContent.members.le
 
 export const getMember = (slug: string) => (teamContent.members || []).find((m: any) => m.slug === slug);
 
-/* ------------------------------------------------------------------ */
-/*  THANK YOU CONTENT                                                 */
-/* ------------------------------------------------------------------ */
-
+// Thank you content
 export const thankYouContent = ((s as any).ThankYou ? v("ThankYou" as any) : {
   title: "Thank",
   accent: "You!",

@@ -1,6 +1,6 @@
 import { FaDribbble, FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import { IconType } from "react-icons";
-import content from "@/data/content.json";
+import { siteContent as headerJson, footerContent as footerJson } from "@/data/data";
 
 export interface SocialItem {
   label: string;
@@ -16,9 +16,6 @@ const iconMap: Record<string, IconType> = {
   youtube: FaYoutube,
   linkedin: FaLinkedinIn,
 };
-
-const headerJson = content.Farmora.sections.SiteChrome.variants.FarmoraHeader1;
-const footerJson = content.Farmora.sections.SiteChrome.variants.FarmoraFooter1;
 
 export const defaultSocials: SocialItem[] = (headerJson.socials || []).map((s: any) => ({
   label: s.label,
@@ -46,9 +43,9 @@ const sizeClasses = {
 };
 
 const variantClasses = {
-  light: "bg-[#ece8d0] text-forest hover:bg-leaf hover:text-white hover:scale-110 shadow-xs",
-  dark: "bg-forest text-white hover:bg-gold hover:text-white hover:scale-110 hover:shadow-lg",
-  outline: "border border-forest/20 text-forest hover:bg-forest hover:text-white hover:scale-110",
+  light: "bg-[#ece8d0] text-[#0b3b1f] hover:bg-[#2f7a2b] hover:text-white hover:scale-110 shadow-xs",
+  dark: "bg-[#0b3b1f] text-white hover:bg-[#c08a2e] hover:text-white hover:scale-110 hover:shadow-lg",
+  outline: "border border-[#0b3b1f]/20 text-[#0b3b1f] hover:bg-[#0b3b1f] hover:text-white hover:scale-110",
 };
 
 export default function SocialIcons({

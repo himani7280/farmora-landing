@@ -12,7 +12,7 @@ import {
   LuWheat,
 } from "react-icons/lu";
 
-// JSON files refer to icons by name, 
+// Icon mapping
 export const iconMap: Record<string, IconType> = {
   leaf: LuLeaf,
   sprout: LuSprout,

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
-import { FiBriefcase, FiCheckCircle, FiAward, FiBook } from "react-icons/fi";
+import { FiBriefcase, FiCheckCircle, FiBook } from "react-icons/fi";
 import { FaQuoteLeft } from "react-icons/fa6";
-import { teamMembers, ourTeamContent } from "@/lib/content";
+import { teamMembers, ourTeamContent } from "@/data/data";
 import { Button } from "@/components/ui";
 
 const socials = [
@@ -27,16 +27,16 @@ export default function TeamMemberDetail({ slug }: { slug: string }) {
 
   return (
     <section className="py-8 sm:py-12">
-      <div className="container-x">
+      <div className="w-full max-w-[1300px] mx-auto px-5">
         {/* Main card */}
         <div className="overflow-hidden rounded-3xl bg-white shadow-2xl">
           <div className="grid lg:grid-cols-[380px_1fr]">
             {/* ---- Left: Photo + basics ---- */}
-            <div className="relative flex flex-col items-center bg-gradient-to-b from-forest to-[#0e4a27] px-8 py-12 text-white">
+            <div className="relative flex flex-col items-center bg-gradient-to-b from-[#0b3b1f] to-[#0e4a27] px-8 py-12 text-white">
               {/* Decorative ring */}
               <div className="relative mb-6">
-                <div className="absolute -inset-2 rounded-full border-4 border-gold/40" />
-                <div className="relative h-52 w-52 overflow-hidden rounded-full border-4 border-gold shadow-xl">
+                <div className="absolute -inset-2 rounded-full border-4 border-[#c08a2e]/40" />
+                <div className="relative h-52 w-52 overflow-hidden rounded-full border-4 border-[#c08a2e] shadow-xl">
                   <Image
                     src={member.image}
                     alt={member.name}
@@ -48,20 +48,20 @@ export default function TeamMemberDetail({ slug }: { slug: string }) {
               </div>
 
               {/* Name & role */}
-              <h1 className="text-center font-serif text-3xl font-extrabold leading-tight text-white">
+              <h1 className="text-center font-(family-name:--font-heading) text-3xl font-extrabold leading-tight text-white">
                 {member.name}
               </h1>
-              <span className="mt-2 rounded-full bg-gold/20 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-gold">
+              <span className="mt-2 rounded-full bg-[#c08a2e]/20 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#c08a2e]">
                 {member.role}
               </span>
 
               {/* Divider */}
-              <span className="my-6 block h-0.5 w-14 bg-gold/50" />
+              <span className="my-6 block h-0.5 w-14 bg-[#c08a2e]/50" />
 
               {/* Stats */}
               <div className="flex w-full flex-col gap-4">
                 <div className="group flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 transition hover:bg-white/15">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold/20 text-gold transition-colors duration-200 group-hover:bg-gold group-hover:text-forest">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#c08a2e]/20 text-[#c08a2e] transition-colors duration-200 group-hover:bg-[#c08a2e] group-hover:text-[#0b3b1f]">
                     <FiBriefcase className="h-4 w-4" />
                   </span>
                   <div>
@@ -70,7 +70,7 @@ export default function TeamMemberDetail({ slug }: { slug: string }) {
                   </div>
                 </div>
                 <div className="group flex items-start gap-3 rounded-xl bg-white/10 px-4 py-3 transition hover:bg-white/15">
-                  <span className="mt-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-gold/20 text-gold transition-colors duration-200 group-hover:bg-gold group-hover:text-forest">
+                  <span className="mt-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#c08a2e]/20 text-[#c08a2e] transition-colors duration-200 group-hover:bg-[#c08a2e] group-hover:text-[#0b3b1f]">
                     <FiBook className="h-4 w-4" />
                   </span>
                   <div>
@@ -91,7 +91,7 @@ export default function TeamMemberDetail({ slug }: { slug: string }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={s.label}
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-all duration-300 hover:bg-gold hover:text-white hover:scale-110 shadow-xs"
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-all duration-300 hover:bg-[#c08a2e] hover:text-white hover:scale-110 shadow-xs"
                     >
                       <Icon className="h-4 w-4" />
                     </a>
@@ -103,9 +103,9 @@ export default function TeamMemberDetail({ slug }: { slug: string }) {
             {/* ---- Right: Details ---- */}
             <div className="px-8 py-12 sm:px-12">
               {/* Quote */}
-              <div className="relative mb-10 rounded-2xl bg-mint/50 px-7 py-6">
-                <FaQuoteLeft className="absolute -top-3 left-6 h-8 w-8 text-gold/40" />
-                <p className="text-lg font-medium italic leading-7 text-forest">
+              <div className="relative mb-10 rounded-2xl bg-[#e6efd5]/50 px-7 py-6">
+                <FaQuoteLeft className="absolute -top-3 left-6 h-8 w-8 text-[#c08a2e]/40" />
+                <p className="text-lg font-medium italic leading-7 text-[#0b3b1f]">
                   &ldquo;{member.quote}&rdquo;
                 </p>
               </div>
@@ -113,8 +113,8 @@ export default function TeamMemberDetail({ slug }: { slug: string }) {
               {/* About */}
               <div className="mb-10">
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="h-0.5 w-8 bg-gold" />
-                  <h2 className="font-eyebrow text-xs font-semibold uppercase tracking-widest text-gold">
+                  <span className="h-0.5 w-8 bg-[#c08a2e]" />
+                  <h2 className="font-(family-name:--font-body) text-xs font-semibold uppercase tracking-widest text-[#c08a2e]">
                     {ourTeamContent.aboutLabel || "About"}
                   </h2>
                 </div>
@@ -124,8 +124,8 @@ export default function TeamMemberDetail({ slug }: { slug: string }) {
               {/* Expertise */}
               <div>
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="h-0.5 w-8 bg-gold" />
-                  <h2 className="font-eyebrow text-xs font-semibold uppercase tracking-widest text-gold">
+                  <span className="h-0.5 w-8 bg-[#c08a2e]" />
+                  <h2 className="font-(family-name:--font-body) text-xs font-semibold uppercase tracking-widest text-[#c08a2e]">
                     {ourTeamContent.expertiseLabel || "Areas of Expertise"}
                   </h2>
                 </div>
@@ -133,9 +133,9 @@ export default function TeamMemberDetail({ slug }: { slug: string }) {
                   {member.expertise.map((item) => (
                     <li
                       key={item}
-                      className="group flex items-center gap-3 rounded-xl border border-mint bg-cream/60 px-4 py-3 text-sm font-medium text-forest shadow-xs transition-all duration-200 hover:border-forest/20 hover:bg-mint/40"
+                      className="group flex items-center gap-3 rounded-xl border border-[#e6efd5] bg-[#f8f7f1]/60 px-4 py-3 text-sm font-medium text-[#0b3b1f] shadow-xs transition-all duration-200 hover:border-[#0b3b1f]/20 hover:bg-[#e6efd5]/40"
                     >
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-leaf/10 text-leaf transition-colors group-hover:bg-leaf group-hover:text-white">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2f7a2b]/10 text-[#2f7a2b] transition-colors group-hover:bg-[#2f7a2b] group-hover:text-white">
                         <FiCheckCircle className="h-4 w-4" />
                       </span>
                       {item}

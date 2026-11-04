@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { FaLeaf } from "react-icons/fa6";
-import { homeContent } from "@/lib/content";
+import Float from "@/components/common/Float";
+import { homeContent } from "@/data/data";
 
 interface HeroSlide {
   id: number;
@@ -83,24 +84,26 @@ export default function Hero() {
 
               {/* Hero content vertically centered on the left */}
               <div className="absolute inset-0 z-20 flex items-center">
-                <div className="container-x w-full py-10 sm:py-14 lg:py-16 px-4 sm:px-5">
-                  <div className="max-w-[580px] lg:max-w-[680px] xl:max-w-[720px] text-white animate-banner-fade-up">
+                <div className="max-w-[1300px] mx-auto w-full py-10 sm:py-14 lg:py-16 px-4 sm:px-5">
+                  <div className="translate-y-[18px] opacity-0 transition-[opacity,translate,scale] duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:translate-y-0 max-w-[580px] lg:max-w-[680px] xl:max-w-[720px] text-white">
                     <div className="flex items-center gap-3">
-                      <FaLeaf className="text-gold-light animate-float-slow text-sm sm:text-base shrink-0" />
-                      <span className="font-body text-xs sm:text-sm uppercase tracking-[0.18em] text-white">
+                      <Float>
+                        <FaLeaf className="text-[#e8b95a] text-sm sm:text-base" />
+                      </Float>
+                      <span className="font-(family-name:--font-body) text-xs sm:text-sm uppercase tracking-[0.18em] text-white">
                         {slide.eyebrow}
                       </span>
-                      <span className="eyebrow-line hidden w-44 sm:block" />
+                      <span className="h-px bg-[#c08a2e] hidden w-44 sm:block" />
                     </div>
 
-                    {/* 3 lines title in exact original Playfair Display font */}
-                    <h1 className="mt-4 sm:mt-5 font-serif text-[20px] min-[350px]:text-[22px] min-[380px]:text-[25px] min-[420px]:text-[29px] sm:text-[40px] md:text-[46px] lg:text-[54px] font-bold uppercase leading-[1.15] drop-shadow-md">
+                    {/* Heading */}
+                    <h1 className="mt-4 sm:mt-5 font-(family-name:--font-heading) text-[20px] min-[350px]:text-[22px] min-[380px]:text-[25px] min-[420px]:text-[29px] sm:text-[40px] md:text-[46px] lg:text-[54px] font-bold uppercase leading-[1.15] drop-shadow-md">
                       {slide.titleLines.map((line) => (
                         <span key={line} className="block whitespace-nowrap text-white">
                           {line}
                         </span>
                       ))}
-                      <span className="block whitespace-nowrap text-gold-light">
+                      <span className="block whitespace-nowrap text-[#e8b95a]">
                         {slide.titleAccent}
                       </span>
                     </h1>
@@ -123,7 +126,7 @@ export default function Hero() {
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`transition-all duration-300 rounded-full cursor-pointer focus:outline-none ${
                   isActive
-                    ? "w-7 sm:w-8 h-2.5 bg-gold"
+                    ? "w-7 sm:w-8 h-2.5 bg-[#c08a2e]"
                     : "w-2.5 h-2.5 bg-white/50 hover:bg-white"
                 }`}
               />

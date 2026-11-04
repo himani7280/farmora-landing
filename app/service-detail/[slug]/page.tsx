@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import PageBanner from "@/components/common/PageBanner";
 import ServiceDetail from "@/components/service-detail/ServiceDetail";
-import { serviceDetailPageData, services } from "@/lib/content";
+import { serviceDetailPageData, services } from "@/data/data";
 
 export const instant = false;
 

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { FaQuoteRight, FaStar } from "react-icons/fa6";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
-import { testimonialsContent } from "@/lib/content";
+import { testimonialsContent } from "@/data/data";
 
 interface ReviewItem {
   name: string;
@@ -17,7 +17,7 @@ const data = testimonialsContent as { reviews: ReviewItem[] };
 
 function TestimonialCard({ review }: { review: ReviewItem }) {
   return (
-    <article className="group relative flex h-full flex-col justify-between rounded-2xl border border-[#e3edd5] bg-[#fbfdf9] p-5 sm:p-6 shadow-xs transition-all duration-300 hover:shadow-md hover:border-leaf/40 hover:-translate-y-1 active:scale-[0.985] active:duration-150">
+    <article className="group relative flex h-full flex-col justify-between rounded-2xl border border-[#e3edd5] bg-[#fbfdf9] p-5 sm:p-6 shadow-xs transition-all duration-300 hover:shadow-md hover:border-[#2f7a2b]/40 hover:-translate-y-1 active:scale-[0.985] active:duration-150">
       <div className="flex gap-4 sm:gap-5">
         {/* Left Column: Avatar + Name + Underline + Role */}
         <div className="flex w-[100px] sm:w-[115px] shrink-0 flex-col items-start text-left">
@@ -31,10 +31,10 @@ function TestimonialCard({ review }: { review: ReviewItem }) {
               className="object-cover rounded-full"
             />
           </div>
-          <h3 className="mt-3 sm:mt-3.5 font-serif font-bold text-forest text-[15px] sm:text-[17px] leading-tight text-left">
+          <h3 className="mt-3 sm:mt-3.5 font-(family-name:--font-heading) font-bold text-[#0b3b1f] text-[15px] sm:text-[17px] leading-tight text-left">
             {review.name}
           </h3>
-          <span className="mt-1.5 block h-[2.5px] w-7 sm:w-8 rounded-full bg-gold" />
+          <span className="mt-1.5 block h-[2.5px] w-7 sm:w-8 rounded-full bg-[#c08a2e]" />
           <p className="mt-1.5 text-xs sm:text-[13px] text-slate-500 font-normal leading-snug text-left">
             {review.role}
           </p>
@@ -90,18 +90,18 @@ export default function ReviewGrid() {
 
   const baseCount = baseColumns.length; // 9
 
-  // Cloned sets for seamless infinite X-axis scrolling without any rewind/reverse jump
+  // Infinite loop columns
   const displayColumns = useMemo(() => {
     return [...baseColumns, ...baseColumns, ...baseColumns];
   }, [baseColumns]);
 
-  // Start in the middle set at index baseCount (index 9)
+  // Initial index
   const [currentIndex, setCurrentIndex] = useState(baseCount);
   const [withTransition, setWithTransition] = useState(true);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const autoPlayTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Advance by 1 vertical column along the X-axis
+  // Column navigation
   const go = useCallback(
     (dir: number) => {
       setWithTransition(true);
@@ -132,7 +132,7 @@ export default function ReviewGrid() {
     }
   };
 
-  // Autoplay: 1 column forward along X-axis every 3.5 seconds in continuous infinite loop
+  // Autoplay loop
   useEffect(() => {
     autoPlayTimerRef.current = setInterval(() => {
       go(1);
@@ -142,14 +142,14 @@ export default function ReviewGrid() {
     };
   }, [go, currentIndex]);
 
-  // 4 Navigation Dots mapping across the 9 column positions
+  // Navigation dots
   const DOT_COUNT = 4;
   const dotTargets = [0, 2, 5, 7];
   const currentCol = ((currentIndex % baseCount) + baseCount) % baseCount;
   const activeDot =
     currentCol <= 1 ? 0 : currentCol <= 3 ? 1 : currentCol <= 6 ? 2 : 3;
 
-  // Jump to one of the 4 dots using shortest circular direction (never rewinds)
+  // Jump to dot
   const goToDot = (dotIndex: number) => {
     const targetCol = dotTargets[dotIndex];
     let diff = targetCol - currentCol;
@@ -158,7 +158,7 @@ export default function ReviewGrid() {
     go(diff);
   };
 
-  // Touch swipe support for mobile (X-axis swipe)
+  // Mobile touch swipe
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [touchEndX, setTouchEndX] = useState<number | null>(null);
 
@@ -184,8 +184,8 @@ export default function ReviewGrid() {
   const colWidthPercent = 100 / colsVisible;
 
   return (
-    <section className="reveal-on-scroll pt-8 pb-3 sm:pt-10 sm:pb-4 lg:pt-12 lg:pb-5 overflow-hidden bg-white">
-      <div className="container-x">
+    <section className="translate-y-[22px] opacity-0 transition-[opacity,translate,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:translate-y-0 pt-8 pb-3 sm:pt-10 sm:pb-4 lg:pt-12 lg:pb-5 overflow-hidden bg-white">
+      <div className="w-full max-w-[1300px] mx-auto px-5">
         {/* ---- X-Axis Carousel Viewport (Shows exactly 6 cards: 3 columns x 2 rows) ---- */}
         <div
           className="relative overflow-hidden"
@@ -232,7 +232,7 @@ export default function ReviewGrid() {
             aria-label="Previous column"
             onClick={() => go(-1)}
             disabled={isTransitioning}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-mint bg-white text-forest shadow-xs transition-all duration-300 hover:bg-forest hover:text-white hover:scale-105 cursor-pointer disabled:opacity-60"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e6efd5] bg-white text-[#0b3b1f] shadow-xs transition-all duration-300 hover:bg-[#0b3b1f] hover:text-white hover:scale-105 cursor-pointer disabled:opacity-60"
           >
             <FiArrowLeft className="h-5 w-5" />
           </button>
@@ -246,8 +246,8 @@ export default function ReviewGrid() {
                 onClick={() => goToDot(i)}
                 className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                   i === activeDot
-                    ? "w-7 bg-forest"
-                    : "w-2.5 bg-[#c9d8a8] hover:bg-forest/50"
+                    ? "w-7 bg-[#0b3b1f]"
+                    : "w-2.5 bg-[#c9d8a8] hover:bg-[#0b3b1f]/50"
                 }`}
               />
             ))}
@@ -258,7 +258,7 @@ export default function ReviewGrid() {
             aria-label="Next column"
             onClick={() => go(1)}
             disabled={isTransitioning}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-mint bg-white text-forest shadow-xs transition-all duration-300 hover:bg-forest hover:text-white hover:scale-105 cursor-pointer disabled:opacity-60"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e6efd5] bg-white text-[#0b3b1f] shadow-xs transition-all duration-300 hover:bg-[#0b3b1f] hover:text-white hover:scale-105 cursor-pointer disabled:opacity-60"
           >
             <FiArrowRight className="h-5 w-5" />
           </button>

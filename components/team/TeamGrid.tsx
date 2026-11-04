@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import SectionTitle from "@/components/common/SectionTitle";
-import { teamMembers, ourTeamContent } from "@/lib/content";
+import { teamMembers, ourTeamContent } from "@/data/data";
 import { Button } from "@/components/ui";
 
 const socials = [
@@ -15,7 +15,7 @@ const socials = [
 
 function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
   return (
-    <div className="reveal-on-scroll group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl active:scale-[0.98] active:duration-150">
+    <div className="translate-y-[22px] opacity-0 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:translate-y-0 group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl active:scale-[0.98] active:duration-150">
       {/* Photo */}
       <div className="relative shrink-0 overflow-hidden" style={{ height: 300 }}>
         <Image
@@ -39,7 +39,7 @@ function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-forest shadow transition-all duration-300 hover:bg-gold hover:text-white hover:scale-110"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#0b3b1f] shadow transition-all duration-300 hover:bg-[#c08a2e] hover:text-white hover:scale-110"
               >
                 <Icon className="h-4 w-4" />
               </a>
@@ -51,11 +51,11 @@ function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
       {/* Info */}
       <div className="flex flex-1 flex-col p-6">
         {/* Gold bar accent */}
-        <span className="mb-3 block h-0.5 w-10 bg-gold transition-all duration-300 group-hover:w-16" />
+        <span className="mb-3 block h-0.5 w-10 bg-[#c08a2e] transition-all duration-300 group-hover:w-16" />
         <Link href={`/our-team/${member.slug}`}>
-          <h3 className="text-xl font-bold text-forest transition-colors duration-200 hover:text-leaf">{member.name}</h3>
+          <h3 className="text-xl font-bold text-[#0b3b1f] transition-colors duration-200 hover:text-[#2f7a2b]">{member.name}</h3>
         </Link>
-        <p className="mt-0.5 font-eyebrow text-xs font-semibold uppercase tracking-widest text-gold">
+        <p className="mt-0.5 font-(family-name:--font-body) text-xs font-semibold uppercase tracking-widest text-[#c08a2e]">
           {member.role}
         </p>
         <p className="mt-3 text-sm leading-6 text-slate-500">{member.bio}</p>
@@ -74,7 +74,7 @@ function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
 export default function TeamGrid() {
   return (
     <section className="py-8 sm:py-12">
-      <div className="container-x">
+      <div className="w-full max-w-[1300px] mx-auto px-5">
         {/* Section heading */}
         <div className="mb-14">
           <SectionTitle
