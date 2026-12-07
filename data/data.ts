@@ -373,7 +373,7 @@ export const thankYouContent = ((s as any).ThankYou ? v("ThankYou" as any) : {
 // canonical URLs, Open Graph, robots.txt and sitemap.xml use the real domain.
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 
-export const seo = {
+export const siteMeta = {
   name: siteContent.name,
   title: `${siteContent.name} | Pure & Organic Food for a Healthier Tomorrow`,
   description: homeContent.hero.text,
@@ -420,7 +420,7 @@ export const structuredData = {
       name: siteContent.name,
       url: siteUrl,
       logo: `${siteUrl}${siteContent.logoSrc}`,
-      description: seo.description,
+      description: siteMeta.description,
       email: siteContent.email,
       telephone: siteContent.phone,
       address: postalAddress(siteContent.address),
@@ -430,7 +430,7 @@ export const structuredData = {
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: siteContent.name,
-      description: seo.description,
+      description: siteMeta.description,
       inLanguage: "en",
       publisher: { "@id": `${siteUrl}/#organization` },
     },

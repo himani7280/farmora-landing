@@ -5,7 +5,7 @@ import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import ScrollReveal from "@/components/common/ScrollReveal";
 import ScrollToTop from "@/components/common/ScrollToTop";
-import { fonts, seo, siteUrl, structuredData } from "@/data/data";
+import { fonts, siteMeta, siteUrl, structuredData } from "@/data/data";
 
 export const viewport: Viewport = {
   themeColor: "#0b3b1f",
@@ -15,25 +15,25 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: seo.title, template: `%s | ${seo.name}` },
-  description: seo.description,
-  applicationName: seo.name,
-  keywords: seo.keywords,
+  title: { default: siteMeta.title, template: `%s | ${siteMeta.name}` },
+  description: siteMeta.description,
+  applicationName: siteMeta.name,
+  keywords: siteMeta.keywords,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
-    siteName: seo.name,
+    siteName: siteMeta.name,
     locale: "en_US",
-    title: seo.title,
-    description: seo.description,
-    images: [seo.ogImage],
+    title: siteMeta.title,
+    description: siteMeta.description,
+    images: [siteMeta.ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: seo.title,
-    description: seo.description,
-    images: [seo.ogImage.url],
+    title: siteMeta.title,
+    description: siteMeta.description,
+    images: [siteMeta.ogImage.url],
   },
   robots: {
     index: true,
