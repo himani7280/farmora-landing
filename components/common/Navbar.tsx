@@ -2,18 +2,52 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FiChevronRight, FiMail, FiMenu, FiPhone, FiX } from "react-icons/fi";
 import { siteContent as site } from "@/data/data";
 import { Button, SocialIcons } from "@/components/ui";
 
 export default function Navbar() {
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const [hash, setHash] = useState("#home");
+  const isActive = (href: string) => href === hash;
+  useEffect(() => {
+    const ids = ["home", "about", "services", "why-choose-us", "products", "testimonials", "blog", "enquire"];
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      // Sections use scroll-mt up to 160px, so allow a margin beyond that
+      // to avoid sub-pixel misses right after an anchor jump.
+      const threshold = 200;
+      let current = "home";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= threshold) current = id;
+      }
+      // At the very bottom of the page, the last section is active
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) current = ids[ids.length - 1];
+      setHash("#" + current);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("hashchange", onScroll);
+    // Layout shifts (images/fonts loading) can move sections after mount
+    window.addEventListener("load", onScroll);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("hashchange", onScroll);
+      window.removeEventListener("load", onScroll);
+    };
+  }, []);
 
   // Lock body scroll when side drawer is open
   useEffect(() => {
@@ -39,7 +73,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-11 sm:top-12 md:top-[52px] lg:top-14 z-40 w-full overflow-x-clip bg-white shadow-[0_4px_20px_rgba(11,59,31,0.08)]">
       <div className="w-full max-w-[1300px] mx-auto px-5 flex h-20 items-center justify-between gap-3 lg:gap-4 lg:h-[88px]">
-        <Link href="/" className="shrink-0 flex items-center -ml-1 sm:-ml-1.5 transition-transform duration-200 hover:opacity-95">
+        <Link href="#home" className="shrink-0 flex items-center -ml-1 sm:-ml-1.5 transition-transform duration-200 hover:opacity-95">
           <Image
             src="/images/common/logo.webp"
             alt={site.name}
@@ -50,7 +84,7 @@ export default function Navbar() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-3 font-(family-name:--font-body) text-[13.5px] font-medium text-black lg:flex xl:gap-5 xl:text-[15px] 2xl:gap-8 shrink-0">
+        <nav className="hidden items-center gap-3 font-(family-name:--font-body) text-[13.5px] font-medium text-black lg:flex xl:gap-5 xl:text-[15px] 2xl:gap-6 shrink-0">
           {site.nav.map((item) => (
             <Link
               key={item.label}
@@ -106,7 +140,7 @@ export default function Navbar() {
       >
         {/* Drawer Header */}
         <div className="flex items-center justify-between border-b border-[#e6efd5] px-6 py-5">
-          <Link href="/" onClick={() => setOpen(false)} className="shrink-0">
+          <Link href="#home" onClick={() => setOpen(false)} className="shrink-0">
             <Image
               src="/images/common/logo.webp"
               alt={site.name}
@@ -168,7 +202,7 @@ export default function Navbar() {
 
           {/* Quick Contact Info */}
           <div className="mt-8 space-y-3 rounded-2xl bg-[#fcf6e8] p-4 font-(family-name:--font-body) text-sm text-[#0b3b1f]">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">{(site as any).contactUsLabel || "Contact Us"}</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">{(site as any).contactUsLabel || "Enquire Now"}</p>
             <a
               href={`tel:${site.phone.replace(/\s/g, "")}`}
               className="group flex items-center gap-3 transition hover:text-[#2f7a2b]"

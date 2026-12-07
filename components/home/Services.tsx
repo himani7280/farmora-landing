@@ -11,12 +11,12 @@ export default function Services({ showHeading = true }: { showHeading?: boolean
     <section className="pt-6 pb-2 sm:pt-8 sm:pb-3 lg:pt-10 lg:pb-4">
       <div className="w-full max-w-[1300px] mx-auto px-5">
         {showHeading && <SectionTitle stacked eyebrow={s.eyebrow} title={s.title} accent={s.accent} text={s.text} />}
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {s.items.map((item) => {
             const href = serviceHrefByTitle(item.title);
             return (
               <Card key={item.title} className="group flex flex-col overflow-hidden">
-                <Link href={href} className="relative block h-40 overflow-hidden" aria-label={item.title}>
+                <Link href={href} className="relative block h-32 overflow-hidden sm:h-36 lg:h-40" aria-label={item.title}>
                   <Image src={item.image} alt={item.title} fill quality={90} sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 </Link>
                 <div className="relative flex flex-1 flex-col px-6 pb-4 pt-10 text-center">

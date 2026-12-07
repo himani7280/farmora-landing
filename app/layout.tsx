@@ -5,12 +5,7 @@ import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import ScrollReveal from "@/components/common/ScrollReveal";
 import ScrollToTop from "@/components/common/ScrollToTop";
-import { fonts, homeContent, siteContent } from "@/data/data";
-
-const fontVars = {
-  "--font-heading": fonts.heading.fontFamily,
-  "--font-body": fonts.body.fontFamily,
-} as React.CSSProperties;
+import { fonts, seo, siteUrl, structuredData } from "@/data/data";
 
 export const viewport: Viewport = {
   themeColor: "#0b3b1f",
@@ -19,10 +14,32 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: siteContent.name || "Farmora Organics",
-  description:
-    homeContent.hero.text ||
-    "Pure & organic food for a healthier tomorrow. Fresh, naturally grown, chemical-free produce from our farms to your table.",
+  metadataBase: new URL(siteUrl),
+  title: { default: seo.title, template: `%s | ${seo.name}` },
+  description: seo.description,
+  applicationName: seo.name,
+  keywords: seo.keywords,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: seo.name,
+    locale: "en_US",
+    title: seo.title,
+    description: seo.description,
+    images: [seo.ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.title,
+    description: seo.description,
+    images: [seo.ogImage.url],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
 };
 
 const HEADINGS = "[:where(&)_:where(h1,h2,h3,h4,h5,h6)]";
@@ -37,13 +54,17 @@ const bodyClass = [
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning style={fontVars} className="max-w-full scroll-smooth overflow-x-clip">
+    <html lang="en" suppressHydrationWarning className={`${fonts.classes} max-w-full scroll-smooth overflow-x-clip`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href={fonts.googleFontsHref} />
       </head>
       <body suppressHydrationWarning className={bodyClass}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+        />
         <ScrollToTop />
         <ScrollReveal />
         <Topbar />

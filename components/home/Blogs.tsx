@@ -10,7 +10,7 @@ export default function Blogs() {
     <section className="pt-6 pb-2 sm:pt-8 sm:pb-3 lg:pt-10 lg:pb-3">
       <div className="w-full max-w-[1300px] mx-auto px-5">
         <SectionTitle pill eyebrow={b.eyebrow} title={b.title} accent={b.accent} text={b.text} />
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {b.items.map((item) => (
             <Card
               key={item.title}

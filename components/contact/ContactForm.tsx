@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { FiUser, FiMail, FiPhone, FiFileText, FiMessageSquare } from "react-icons/fi";
 import { contactContent } from "@/data/data";
+import { Eyebrow } from "@/components/common/SectionTitle";
 import { Button } from "@/components/ui";
 
 const data = contactContent;
@@ -12,7 +12,7 @@ const box = "w-full rounded-xl border border-slate-200 bg-transparent py-2.5 pl-
 
 export default function ContactForm() {
   const f = data.form;
-  const router = useRouter();
+  const [sent, setSent] = useState(false);
   const [v, setV] = useState(empty);
   const set = (k: keyof typeof empty) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setV({ ...v, [k]: e.target.value });
@@ -20,16 +20,20 @@ export default function ContactForm() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setV(empty);
-    router.push("/thank-you");
+    setSent(true);
   };
   const ph = (label: string, req: boolean) => (req ? `${label} *` : label);
   return (
     <div className="-translate-x-[26px] opacity-0 transition-[opacity,translate,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:translate-x-0 rounded-2xl border border-slate-100 p-5 sm:p-7 h-full flex flex-col justify-between">
       <div>
+        <div className="mb-4">
+          <Eyebrow text="Enquire Now" align="left" />
+        </div>
         <h2 className="font-(family-name:--font-heading) text-3xl sm:text-4xl lg:text-[54px] leading-[1.08]">{f.title} <span className="text-[#c08a2e]">{f.accent}</span></h2>
         <span className="mt-2 block h-[3px] w-12 bg-[#c08a2e]" />
         <p className="mt-2 text-base text-slate-600 sm:text-[16px]">{f.subtitle}</p>
       </div>
+      {sent && <p role="status" className="mt-4 rounded-xl bg-[#2f7a2b]/10 px-4 py-3 text-[15px] text-[#0b3b1f]">{f.success}</p>}
       <form onSubmit={submit} className="mt-4 grid gap-3.5 sm:grid-cols-2">
         <label className="group relative block">
           <span className="absolute left-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-[#0b3b1f]/5 text-[#0b3b1f] transition-all duration-200 group-hover:bg-[#0b3b1f]/10 group-focus-within:bg-[#2f7a2b] group-focus-within:text-white">

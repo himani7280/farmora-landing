@@ -148,7 +148,7 @@ export default function Testimonials() {
                   />
                   <span className="h-10 w-px bg-[#c08a2e]" />
                   <div>
-                    <h4 className="text-lg font-bold text-[#0b3b1f]">{review.name}</h4>
+                    <h3 className="text-lg font-bold text-[#0b3b1f]">{review.name}</h3>
                     <p className="text-xs sm:text-sm text-slate-500">{review.role}</p>
                   </div>
                 </div>

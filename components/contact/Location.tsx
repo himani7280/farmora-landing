@@ -20,14 +20,10 @@ export default function Location() {
           }
           width="100%"
           height="100%"
-          style={{
-            border: 0,
-            filter: "grayscale(70%) sepia(35%) hue-rotate(80deg) saturate(200%) contrast(95%)",
-          }}
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="absolute inset-0 h-full w-full"
+          className="absolute inset-0 h-full w-full border-0 [filter:grayscale(70%)_sepia(35%)_hue-rotate(80deg)_saturate(200%)_contrast(95%)]"
         />
         {/* Subtle theme green overlay */}
         <div className="pointer-events-none absolute inset-0 bg-[#0b3b1f]/10 mix-blend-color" />

@@ -42,18 +42,22 @@ export default function ScrollReveal() {
       elements.forEach((el) => observer.observe(el));
     };
 
-    observeElements();
+    let rafId = 0;
+    let mutationObserver: MutationObserver | undefined;
 
-    const mutationObserver = new MutationObserver(() => {
+    rafId = window.requestAnimationFrame(() => {
       observeElements();
+      mutationObserver = new MutationObserver(() => {
+        observeElements();
+      });
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
     });
 
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
-
     return () => {
+      window.cancelAnimationFrame(rafId);
       document.removeEventListener("touchstart", enableTouchActive);
       observer.disconnect();
-      mutationObserver.disconnect();
+      mutationObserver?.disconnect();
     };
   }, []);
 

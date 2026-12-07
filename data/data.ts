@@ -1,6 +1,30 @@
 
 
-import raw from "./data.json";
+import rawJson from "./data.json";
+
+// Single-page landing: every internal route maps to a section anchor.
+const anchorFor = (href: string) => {
+  if (href === "/") return "#home";
+  if (href.startsWith("/about") || href.startsWith("/our-team") || href.startsWith("/team")) return "#about";
+  if (href.startsWith("/service")) return "#services";
+  if (href.startsWith("/product") || href.startsWith("/gallery")) return "#products";
+  if (href.startsWith("/testimonial")) return "#testimonials";
+  if (href.startsWith("/blog")) return "#blog";
+  return "#enquire";
+};
+const toAnchors = (node: unknown): unknown => {
+  if (Array.isArray(node)) return node.map(toAnchors);
+  if (node && typeof node === "object") {
+    return Object.fromEntries(
+      Object.entries(node).map(([k, val]) => [
+        k,
+        k === "href" && typeof val === "string" && val.startsWith("/") ? anchorFor(val) : toAnchors(val),
+      ]),
+    );
+  }
+  return node;
+};
+const raw = toAnchors(rawJson) as typeof rawJson;
 
 // Content loaders from data.json
 const s = raw.Farmora.sections;
@@ -15,17 +39,39 @@ const v = <S extends keyof typeof s>(section: S) => Object.values(s[section].var
 // Home page
 export const homeContent = {
   hero: v("Hero"),
-  about: v("About"),
+  about: { ...v("About"), button: { ...v("About").button, href: "#services" } },
   services: v("Services"),
   why: v("WhyChoose"),
   products: v("Products"),
   testimonials: v("Testimonials"),
-  blogs: v("Blogs"),
+  blogs: { ...v("Blogs"), items: v("Blogs").items.map((item) => ({ ...item, href: "#enquire" })) },
 };
 
 // Site header and footer
-export const siteContent = s.SiteChrome.variants.FarmoraHeader1;
-export const footerContent = s.SiteChrome.variants.FarmoraFooter1;
+const landingNav = [
+  { label: "Home", href: "#home" },
+  { label: "About Us", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Why Choose Us", href: "#why-choose-us" },
+  { label: "Our Products", href: "#products" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "Blog", href: "#blog" },
+];
+const footerQuickLinks = [
+  ...landingNav,
+  { label: "Enquire Now", href: "#enquire" },
+];
+export const siteContent = {
+  ...s.SiteChrome.variants.FarmoraHeader1,
+  nav: landingNav,
+  enquiry: { label: "Enquire Now", href: "#enquire" },
+  contactUsLabel: "Enquire Now",
+};
+export const footerContent = {
+  ...s.SiteChrome.variants.FarmoraFooter1,
+  quickLinks: footerQuickLinks,
+  contactTitle: "Enquire Now",
+};
 
 // About page
 export const aboutContent = {
@@ -181,9 +227,18 @@ export type CatalogService = (typeof services)[number];
 export type CatalogProduct = (typeof products)[number];
 export type CatalogBlog = (typeof blogs)[number];
 
-export const serviceHref = (slug: string) => `/service-detail/${slug}`;
-export const productHref = (slug: string) => `/product-detail/${slug}`;
-export const blogHref = (slug: string) => `/blog-details/${slug}`;
+export const serviceHref = (slug: string) => {
+  void slug;
+  return "#products";
+};
+export const productHref = (slug: string) => {
+  void slug;
+  return "#enquire";
+};
+export const blogHref = (slug: string) => {
+  void slug;
+  return "#enquire";
+};
 
 export const serviceHrefByTitle = (title: string) =>
   serviceHref((services.find((s) => s.title === title) ?? services[0]).slug);
@@ -310,3 +365,74 @@ export const thankYouContent = ((s as any).ThankYou ? v("ThankYou" as any) : {
   contactButton: { label: "Contact Us", href: "/contact" },
   footerTagline: "Growing a Healthier Future Together",
 }) as any;
+
+// ---------------------------------------------------------------------------
+// SEO: metadata and structured data
+// ---------------------------------------------------------------------------
+// Set NEXT_PUBLIC_SITE_URL (e.g. https://www.example.com) in production so that
+// canonical URLs, Open Graph, robots.txt and sitemap.xml use the real domain.
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+
+export const seo = {
+  name: siteContent.name,
+  title: `${siteContent.name} | Pure & Organic Food for a Healthier Tomorrow`,
+  description: homeContent.hero.text,
+  keywords: [
+    "organic food",
+    "organic farming",
+    "chemical-free produce",
+    "fresh vegetables",
+    "natural farming",
+    "sustainable agriculture",
+    "soil health",
+    "crop consultation",
+    siteContent.name,
+  ],
+  ogImage: {
+    url: "/images/home/hero-farmer-hd.webp",
+    width: 1376,
+    height: 768,
+    alt: "Farmer holding a crate of fresh organic vegetables",
+  },
+};
+
+// Splits "street, city, ST 12345, Country" into a schema.org PostalAddress when the
+// format matches; otherwise falls back to the raw string.
+function postalAddress(address: string) {
+  const m = address.match(/^(.+?),\s*([^,]+),\s*([A-Za-z]{2})\s+([\w-]+),\s*(.+)$/);
+  if (!m) return { "@type": "PostalAddress", streetAddress: address };
+  return {
+    "@type": "PostalAddress",
+    streetAddress: m[1],
+    addressLocality: m[2],
+    addressRegion: m[3],
+    postalCode: m[4],
+    addressCountry: m[5],
+  };
+}
+
+export const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: siteContent.name,
+      url: siteUrl,
+      logo: `${siteUrl}${siteContent.logoSrc}`,
+      description: seo.description,
+      email: siteContent.email,
+      telephone: siteContent.phone,
+      address: postalAddress(siteContent.address),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: siteContent.name,
+      description: seo.description,
+      inLanguage: "en",
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+  ],
+};

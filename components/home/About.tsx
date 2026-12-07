@@ -10,7 +10,7 @@ export default function About() {
   const site = siteContent;
   return (
     <section className="py-6 sm:py-8 lg:py-10">
-      <div className="w-full max-w-[1300px] mx-auto px-5 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div className="w-full max-w-[1300px] mx-auto px-5 grid items-center gap-7 sm:gap-10 lg:grid-cols-2 lg:gap-14">
         <div className="-translate-x-[26px] opacity-0 transition-[opacity,translate,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:translate-x-0 flex flex-col justify-center">
           <div>
             <SectionTitle stacked align="left" eyebrow={a.eyebrow} title={a.title} accent={a.accent} />
@@ -23,7 +23,7 @@ export default function About() {
                   <Icon name={f.icon} className="h-6 w-6" />
                 </span>
                 <div>
-                  <h4 className="text-[15.5px] font-bold text-[#0b3b1f] transition-colors duration-200 group-hover:text-[#2f7a2b]">{f.title}</h4>
+                  <h3 className="text-[15.5px] font-bold text-[#0b3b1f] transition-colors duration-200 group-hover:text-[#2f7a2b]">{f.title}</h3>
                   <p className="text-sm text-slate-500">{f.text}</p>
                 </div>
               </div>

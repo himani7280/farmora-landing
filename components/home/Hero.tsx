@@ -23,7 +23,7 @@ export default function Hero() {
     : [
         {
           id: 1,
-          image: h.image || "/images/home/hero-farmer.webp",
+          image: h.image || "/images/home/hero-farmer-hd.webp",
           alt: "Farmer holding a crate of fresh vegetables",
           eyebrow: h.eyebrow || "Natural Farming",
           titleLines: h.titleLines || ["Pure & Organic", "Food For A"],
@@ -47,10 +47,12 @@ export default function Hero() {
       aria-label="Hero Banner Slider"
       className="relative bg-white select-none"
     >
-      <div className="relative isolate min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] overflow-hidden bg-[#0a2310]">
+      <div className="relative isolate min-h-[260px] sm:min-h-[440px] lg:min-h-[480px] overflow-hidden bg-[#0a2310]">
         {/* Slides */}
         {slides.map((slide, index) => {
           const isActive = index === current;
+          // Only the first slide is the page <h1>; later slides use <h2> (identical styling).
+          const Heading = index === 0 ? "h1" : "h2";
           return (
             <div
               key={slide.id}
@@ -84,20 +86,22 @@ export default function Hero() {
 
               {/* Hero content vertically centered on the left */}
               <div className="absolute inset-0 z-20 flex items-center">
-                <div className="max-w-[1300px] mx-auto w-full py-10 sm:py-14 lg:py-16 px-4 sm:px-5">
-                  <div className="translate-y-[18px] opacity-0 transition-[opacity,translate,scale] duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:translate-y-0 max-w-[580px] lg:max-w-[680px] xl:max-w-[720px] text-white">
-                    <div className="flex items-center gap-3">
-                      <Float>
-                        <FaLeaf className="text-[#e8b95a] text-sm sm:text-base" />
-                      </Float>
-                      <span className="font-(family-name:--font-body) text-xs sm:text-sm uppercase tracking-[0.18em] text-white">
-                        {slide.eyebrow}
+                <div className="max-w-[1300px] mx-auto w-full py-6 sm:py-14 lg:py-16 px-4 sm:px-5">
+                  <div className="max-w-[580px] lg:max-w-[680px] xl:max-w-[720px] text-white">
+                    <div className="flex items-center gap-2 sm:gap-3">
+                      <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-4 py-1.5 shadow-xs sm:px-5 sm:py-2">
+                        <Float>
+                          <FaLeaf className="text-[#e8b95a] text-sm" />
+                        </Float>
+                        <span className="font-(family-name:--font-body) text-[0.8rem] font-medium uppercase tracking-[0.16em] text-white whitespace-nowrap">
+                          {slide.eyebrow}
+                        </span>
                       </span>
-                      <span className="h-px bg-[#c08a2e] hidden w-44 sm:block" />
+                      <span className="hidden h-[1px] w-11 shrink-0 bg-[#c08a2e] sm:block" />
                     </div>
 
                     {/* Heading */}
-                    <h1 className="mt-4 sm:mt-5 font-(family-name:--font-heading) text-[20px] min-[350px]:text-[22px] min-[380px]:text-[25px] min-[420px]:text-[29px] sm:text-[40px] md:text-[46px] lg:text-[54px] font-bold uppercase leading-[1.15] drop-shadow-md">
+                    <Heading className="mt-4 sm:mt-5 font-(family-name:--font-heading) text-[20px] min-[350px]:text-[22px] min-[380px]:text-[25px] min-[420px]:text-[29px] sm:text-[40px] md:text-[46px] lg:text-[54px] font-bold uppercase leading-[1.15] drop-shadow-md">
                       {slide.titleLines.map((line) => (
                         <span key={line} className="block whitespace-nowrap text-white">
                           {line}
@@ -106,7 +110,7 @@ export default function Hero() {
                       <span className="block whitespace-nowrap text-[#e8b95a]">
                         {slide.titleAccent}
                       </span>
-                    </h1>
+                    </Heading>
                   </div>
                 </div>
               </div>
