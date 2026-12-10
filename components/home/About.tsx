@@ -46,17 +46,28 @@ export default function About() {
           </div>
         </div>
 
-        <div className="translate-x-[26px] opacity-0 transition-[opacity,translate,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:translate-x-0 flex items-center justify-center">
-          <div className="relative mx-auto w-full max-w-[420px] sm:max-w-[480px] lg:max-w-[550px] xl:max-w-[580px]">
-            <div className="relative aspect-square w-full transition-transform duration-500 hover:scale-[1.02]">
-              <Image
-                src={(a as any).image || "/images/home/about-collage.webp"}
-                alt={(a as any).imageAlt || "Farmora organic farmers and fresh harvest"}
-                fill
-                sizes="(min-width:1280px) 580px, (min-width:1024px) 550px, (min-width:640px) 480px, 92vw"
-                className="object-contain object-center"
-                priority
-              />
+        <div className="translate-x-[26px] opacity-0 transition-[opacity,translate,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none [&.is-revealed]:opacity-100 [&.is-revealed]:translate-x-0 flex items-center justify-center lg:justify-end">
+          <div className="relative mx-auto lg:mr-0 w-full max-w-[480px] sm:max-w-[560px] lg:max-w-[640px] xl:max-w-[680px]">
+            <div className="relative aspect-square w-full">
+              <div className="absolute left-0 top-0 h-[60%] w-[80%] overflow-hidden rounded-2xl shadow-xl">
+                <Image
+                  src="/images/home/about-woman-hd.webp"
+                  alt={(a as any).imageAlt || "Farmora organic farmer in the field"}
+                  fill
+                  sizes="(min-width:1024px) 560px, 80vw"
+                  className="object-cover object-[35%_50%]"
+                  priority
+                />
+              </div>
+              <div className="absolute bottom-0 right-0 h-[50%] w-[56%] overflow-hidden rounded-2xl shadow-xl ring-4 ring-white">
+                <Image
+                  src="/images/home/about-farmer-hd.webp"
+                  alt="Farmer harvesting fresh organic produce"
+                  fill
+                  sizes="(min-width:1024px) 400px, 60vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>

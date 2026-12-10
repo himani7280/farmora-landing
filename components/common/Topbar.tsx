@@ -5,7 +5,7 @@ import { SocialIcons } from "@/components/ui";
 
 export default function Topbar() {
   return (
-    <div className="sticky top-0 z-40 w-full overflow-hidden bg-[#fcf6e8]">
+    <div className="relative z-40 hidden w-full overflow-hidden bg-[#fcf6e8] sm:block">
       {/* Left leaf */}
       <Image
         src="/images/common/leaf-left.webp"

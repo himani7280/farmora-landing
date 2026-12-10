@@ -71,8 +71,8 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-11 sm:top-12 md:top-[52px] lg:top-14 z-40 w-full overflow-x-clip bg-white shadow-[0_4px_20px_rgba(11,59,31,0.08)]">
-      <div className="w-full max-w-[1300px] mx-auto px-5 flex h-20 items-center justify-between gap-3 lg:gap-4 lg:h-[88px]">
+    <header className="sticky top-0 z-40 w-full overflow-x-clip bg-white shadow-[0_4px_20px_rgba(11,59,31,0.08)]">
+      <div className="w-full max-w-[1300px] mx-auto px-5 flex h-20 items-center justify-between gap-3 lg:gap-3 lg:h-[88px]">
         <Link href="#home" className="shrink-0 flex items-center -ml-1 sm:-ml-1.5 transition-transform duration-200 hover:opacity-95">
           <Image
             src="/images/common/logo.webp"
@@ -80,11 +80,11 @@ export default function Navbar() {
             width={332}
             height={80}
             priority
-            className="h-11 sm:h-14 md:h-16 lg:h-[68px] w-auto object-contain mix-blend-multiply shrink-0"
+            className="h-11 sm:h-14 md:h-16 lg:h-14 xl:h-[68px] w-auto object-contain mix-blend-multiply shrink-0"
           />
         </Link>
 
-        <nav className="hidden items-center gap-3 font-(family-name:--font-body) text-[13.5px] font-medium text-black lg:flex xl:gap-5 xl:text-[15px] 2xl:gap-6 shrink-0">
+        <nav className="hidden items-center gap-2.5 font-(family-name:--font-body) text-[13px] font-medium text-black lg:flex xl:gap-5 xl:text-[15px] 2xl:gap-6 shrink-0">
           {site.nav.map((item) => (
             <Link
               key={item.label}

@@ -85,7 +85,7 @@ export default function Button({
 
   if (href) {
     return (
-      <Link href={href} aria-label={ariaLabel} className={combinedClass}>
+      <Link href={href} onClick={onClick} aria-label={ariaLabel} className={combinedClass}>
         {innerContent}
       </Link>
     );

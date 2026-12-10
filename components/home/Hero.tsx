@@ -47,7 +47,7 @@ export default function Hero() {
       aria-label="Hero Banner Slider"
       className="relative bg-white select-none"
     >
-      <div className="relative isolate min-h-[260px] sm:min-h-[440px] lg:min-h-[480px] overflow-hidden bg-[#0a2310]">
+      <div className="relative isolate h-[240px] sm:min-h-[420px] sm:h-[min(520px,calc(100svh-128px))] lg:h-[min(680px,calc(100svh-144px))] overflow-hidden bg-[#0a2310]">
         {/* Slides */}
         {slides.map((slide, index) => {
           const isActive = index === current;
